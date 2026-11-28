@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loom</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="loginScreen" class="login-screen">
+<form id="loginForm" class="login-card">
+<div class="logo-mark">
+    <img src="imagem/logo alt.png" alt="LOGO FORMIGA">
+</div><h1>loom</h1><p>Entre no seu espaço de trabalho</p>
+<label>Email</label><input id="loginEmail" type="email" required placeholder="seu@email.com">
+<label>Senha</label><input id="loginPassword" type="password" required placeholder="Mínimo de 4 caracteres">
+<button class="primary" type="submit">Entrar</button>
+<small>Login demonstrativo; os dados ficam neste navegador.</small>
+</form></section>
+
+<div id="appScreen" class="app hidden">
+<aside class="sidebar">
+<div class="logo-mark"><img src="imagem/logo alt.png" alt="LOGO FORMIGA" width="100" height="100"></div>
+<button class="nav active" data-view="home">⌂　Início</button>
+<p class="side-label">ESPAÇO DE TRABALHO</p>
+<button class="nav" data-view="documents">▤　Documentos</button>
+<button class="nav" data-view="folders">▣　Pastas</button>
+<button class="nav" data-view="converter">⇧　Converter</button>
+<div class="side-bottom"><span id="userEmail"></span><button id="logoutBtn" class="nav">↪　Sair</button></div>
+</aside>
+
+<main class="main">
+<header class="topbar"><div><small>SEU ESPAÇO DE TRABALHO</small><h2 id="pageTitle">Início</h2></div><input id="searchInput" placeholder="Buscar..."></header>
+
+<section id="homeView" class="view">
+<div class="welcome"><small>BEM-VINDO AO LOOM</small><h1>Organize suas ideias.</h1><p>Crie documentos e organize suas pastas em um só lugar.</p></div>
+<div class="actions">
+<button id="newDocBtn" class="action">＋<b>Novo documento</b><small>Comece a escrever</small></button>
+<button id="newFolderBtn" class="action">▣<b>Nova pasta</b><small>Organize seus documentos</small></button>
+<button class="action" data-view="converter">⇧<b>Converter arquivo</b><small>Exporte seus documentos</small></button>
+</div>
+<div class="section-head"><h3>Suas pastas</h3><button class="link" data-view="folders">Ver todas</button></div><div id="homeFolders" class="grid"></div>
+<div class="section-head"><h3>Documentos recentes</h3><button class="link" data-view="documents">Ver todos</button></div><div id="homeDocuments" class="grid"></div>
+</section>
+
+<section id="foldersView" class="view hidden">
+<div class="section-head"><div><h1>Suas pastas</h1><p>Organize seus documentos.</p></div><button id="foldersNewBtn" class="primary">＋ Criar pasta</button></div>
+<div id="foldersGrid" class="grid"></div></section>
+
+<section id="documentsView" class="view hidden">
+<div class="section-head"><div><h1>Seus documentos</h1><p>Abra um documento para editar.</p></div><button id="documentsNewBtn" class="primary">＋ Novo documento</button></div>
+<button id="showAllDocumentsBtn" class="link">← Mostrar todos</button><div id="documentsGrid" class="grid"></div></section>
+
+<section id="editorView" class="view hidden">
+<div class="editor-top"><button id="backBtn" class="link">← Voltar</button>
+<div class="editor-actions"><span id="saveStatus">Salvo automaticamente</span>
+<div class="export-wrap"><button id="exportMenuBtn" class="secondary">Exportar ↓</button>
+<div id="exportMenu" class="export-menu hidden"><button id="exportTxtBtn">Baixar TXT</button><button id="exportDocBtn">Baixar Word (.doc)</button><button id="exportPdfBtn">Salvar como PDF</button></div></div></div></div>
+<div class="doc-info"><input id="documentTitle" class="doc-title" placeholder="Título do documento">
+<div class="folder-selector"><label for="documentFolder">Salvar documento em:</label><select id="documentFolder"><option value="">Sem pasta</option></select></div></div>
+<div class="toolbar"><button data-command="bold"><b>B</b></button><button data-command="italic"><i>I</i></button><button data-command="underline"><u>U</u></button><button data-command="formatBlock" data-value="h2">Título</button><button data-command="insertUnorderedList">• Lista</button></div>
+<div id="editor" class="editor" contenteditable="true" data-placeholder="Comece a escrever seu documento..."></div>
+</section>
+
+<section id="converterView" class="view hidden"><h1>Converter documentos</h1><p>Escolha um documento e o formato.</p>
+<div class="converter"><h2>Exportar documento</h2><select id="converterDocument"><option value="">Selecione um documento</option></select>
+<div class="export-buttons"><button id="converterTxtBtn" class="secondary">Exportar TXT</button><button id="converterDocBtn" class="secondary">Exportar Word</button><button id="converterPdfBtn" class="primary">Exportar PDF</button></div><small>Para PDF, escolha “Salvar como PDF” na janela de impressão.</small></div></section>
+<footer>LOOM · Seu espaço de trabalho</footer>
+</main></div>
+<script src="script.js"></script></body></html>
